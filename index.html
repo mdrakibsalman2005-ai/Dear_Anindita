@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Anindita ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e7,#ffe8d6,#fff2f2);
+overflow-x:hidden;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.card{
+max-width:850px;
+background:rgba(255,255,255,0.75);
+backdrop-filter:blur(12px);
+padding:50px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.12);
+animation:fadeUp 1.5s ease;
+position:relative;
+z-index:2;
+}
+
+h1{
+font-size:3rem;
+color:#ff4d88;
+margin-bottom:15px;
+}
+
+.subtitle{
+color:#777;
+margin-bottom:30px;
+}
+
+.message{
+font-size:1.1rem;
+line-height:1.9;
+color:#444;
+}
+
+.signature{
+margin-top:30px;
+font-size:1.3rem;
+font-weight:600;
+color:#ff4d88;
+}
+
+.btn{
+margin-top:30px;
+padding:14px 28px;
+border:none;
+border-radius:50px;
+background:#ff4d88;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+.music-btn{
+position:fixed;
+top:20px;
+right:20px;
+background:white;
+border:none;
+padding:12px 18px;
+border-radius:50px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+z-index:10;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0);
+opacity:0;
+}
+10%{
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:768px){
+.card{
+padding:30px;
+}
+h1{
+font-size:2.2rem;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+
+<audio id="bgMusic" loop>
+<source src="YOUR_MUSIC_LINK.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+<h1>Dear Anindita ❤️</h1>
+
+<p class="subtitle">
+A small message from someone who misses your presence.
+</p>
+
+<div class="message">
+I know I've been distant for the last few days, and I'm sorry for the silence.<br><br>
+
+You are important to me, and I never wanted my lack of communication to hurt you.
+
+I miss our conversations, your words, your presence, and the comfort of knowing you were there.
+
+If my silence made you feel ignored or unimportant, please know that it was never my intention.
+
+I'm not writing this with expectations or pressure.
+
+I simply wanted to tell you that I care, that I miss talking to you, and that I genuinely regret creating this distance.
+
+No matter what happens, I will always appreciate the memories and conversations we've shared.
+
+If someday you feel like talking again, I'll be here.
+
+Until then, take care of yourself and keep smiling. ❤️
+
+</div>
+
+<div class="signature">
+— Salman
+</div>
+
+<button class="btn" onclick="showMessage()">
+Open My Heart ❤️
+</button>
+</div>
+
+<script>
+
+function showMessage(){
+alert("No pressure. No expectations. Just a sincere apology and a hope that we can talk again someday. ❤️");
+}
+
+function toggleMusic(){
+let music=document.getElementById('bgMusic');
+
+if(music.paused){
+music.play();
+}
+else{
+music.pause();
+}
+}
+
+function createHeart(){
+const heart=document.createElement('div');
+heart.classList.add('heart');
+heart.innerHTML='❤️';
+
+heart.style.left=Math.random()*100+'vw';
+heart.style.fontSize=(Math.random()*25+15)+'px';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
